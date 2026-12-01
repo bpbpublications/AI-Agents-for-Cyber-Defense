@@ -1,0 +1,10 @@
+class RecoveryAgent:
+    def restore_system(self, infected):
+        if infected:
+            return "Restoring system snapshot"
+
+        return "No recovery required"
+
+agent = RecoveryAgent()
+
+print(agent.restore_system(True))

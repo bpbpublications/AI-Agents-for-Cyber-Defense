@@ -1,0 +1,17 @@
+class EndpointAgent:
+    def __init__(self):
+        self.risk_score = 0
+
+    def observe_process(self, process_name):
+        suspicious = ["encryptor.exe", "credential_dump.exe"]
+
+        if process_name in suspicious:
+            self.risk_score += 50
+            return f"Suspicious process detected: {process_name}"
+
+        return "Normal activity"
+
+agent = EndpointAgent()
+
+print(agent.observe_process("encryptor.exe"))
+print("Risk Score:", agent.risk_score)

@@ -1,0 +1,16 @@
+import pandas as pd
+
+# Original training data
+data = pd.DataFrame({
+    "attempts": [1, 2, 1, 6],
+    "label": [0, 0, 0, 1]
+})
+
+# Poisoned data (incorrect labeling)
+poisoned = pd.DataFrame({
+    "attempts": [6],
+    "label": [0]  # mislabeled attack
+})
+
+data = pd.concat([data, poisoned])
+print(data)

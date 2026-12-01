@@ -1,0 +1,10 @@
+class NetworkAgent:
+    def analyze_traffic(self, requests_per_minute):
+        if requests_per_minute > 500:
+            return "Potential abnormal network activity"
+
+        return "Traffic within normal range"
+
+agent = NetworkAgent()
+
+print(agent.analyze_traffic(700))

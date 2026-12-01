@@ -1,0 +1,19 @@
+from langchain.agents import initialize_agent
+from langchain.tools import Tool
+
+def analyze_anomaly(row):
+    if row["anomaly"] == -1:
+        return f"John shows anomalous login behaviour with {row['risk_level']} risk."
+    return "Normal activity"
+
+tool = Tool(
+    name="AnomalyAnalyzer",
+    func=analyze_anomaly,
+    description="Analyzes login anomalies"
+)
+
+agent = initialize_agent(
+    tools=[tool],
+    agent="zero-shot-react-description",
+    verbose=True
+)

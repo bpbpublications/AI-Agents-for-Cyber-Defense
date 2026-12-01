@@ -1,0 +1,5 @@
+data["risk_level"] = data["probability"].apply(
+    lambda x: "High" if x > 0.8 else ("Medium" if x > 0.5 else "Low")
+)
+
+print(data)

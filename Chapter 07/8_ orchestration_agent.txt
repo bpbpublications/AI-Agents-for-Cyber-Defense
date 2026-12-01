@@ -1,0 +1,10 @@
+class OrchestratorAgent:
+    def correlate_events(self, phishing, login_anomaly):
+        if phishing and login_anomaly:
+            return "Potential account compromise detected"
+
+        return "Insufficient evidence"
+
+agent = OrchestratorAgent()
+
+print(agent.correlate_events(True, True))

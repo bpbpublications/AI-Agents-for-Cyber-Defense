@@ -1,0 +1,10 @@
+class GovernanceAgent:
+    def authorize_simulation(self, approved, isolated_environment):
+        if approved and isolated_environment:
+            return "Simulation approved for execution"
+
+        return "Simulation blocked due to governance violation"
+
+agent = GovernanceAgent()
+
+print(agent.authorize_simulation(True, True))

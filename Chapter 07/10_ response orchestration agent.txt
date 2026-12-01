@@ -1,0 +1,13 @@
+class OrchestrationAgent:
+    def recommend_action(self, phishing_detected, login_anomaly):
+        if phishing_detected and login_anomaly:
+            return "Recommend account isolation and analyst escalation"
+
+        if phishing_detected:
+            return "Recommend increased monitoring"
+
+        return "No action required"
+
+agent = OrchestrationAgent()
+
+print(agent.recommend_action(True, True))

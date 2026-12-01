@@ -1,0 +1,10 @@
+import numpy as np
+
+# Normal login feature vector
+normal = np.array([10, 1, 1, 0.1])  # hour, attempts, device_count, geo_dev
+
+# Adversarial input (slightly altered)
+adversarial = np.array([11, 2, 1, 0.2])
+
+print("Normal:", normal)
+print("Adversarial:", adversarial)

@@ -1,0 +1,6 @@
+data[risk_score] = model.decision_function(data)
+
+# Assign risk levels
+data[risk_level] = data[risk_score].apply(lambda x High if x  -0.1 else Low)
+
+print(data)

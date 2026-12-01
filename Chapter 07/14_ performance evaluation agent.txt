@@ -1,0 +1,12 @@
+class MetricsAgent:
+    def evaluate_response(self, detection_time, containment_time):
+        total_response = containment_time - detection_time
+
+        if total_response <= 5:
+            return "Excellent response efficiency"
+
+        return "Response improvement required"
+
+agent = MetricsAgent()
+
+print(agent.evaluate_response(1, 4))

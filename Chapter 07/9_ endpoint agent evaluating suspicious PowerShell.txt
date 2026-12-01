@@ -1,0 +1,19 @@
+class EndpointDetectionAgent:
+    def evaluate_command(self, command):
+        suspicious_keywords = [
+            "Invoke-Mimikatz",
+            "EncodedCommand",
+            "DownloadString"
+        ]
+
+        for keyword in suspicious_keywords:
+            if keyword in command:
+                return f"Suspicious command detected: {keyword}"
+
+        return "No suspicious activity detected"
+
+agent = EndpointDetectionAgent()
+
+test_command = "powershell.exe Invoke-Mimikatz"
+
+print(agent.evaluate_command(test_command))

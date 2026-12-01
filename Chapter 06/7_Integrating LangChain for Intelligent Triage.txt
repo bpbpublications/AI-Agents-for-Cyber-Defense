@@ -1,0 +1,21 @@
+from langchain.agents import initialize_agent
+from langchain.tools import Tool
+
+def phishing_analysis(row):
+    if row["risk_level"] == "High":
+        return "High risk phishing email. Quarantine and alert user John."
+    elif row["risk_level"] == "Medium":
+        return "Suspicious email. Flag for review."
+    return "Safe email."
+
+tool = Tool(
+    name="PhishingAnalyzer",
+    func=phishing_analysis,
+    description="Analyzes phishing emails"
+)
+
+agent = initialize_agent(
+    tools=[tool],
+    agent="zero-shot-react-description",
+    verbose=True
+)

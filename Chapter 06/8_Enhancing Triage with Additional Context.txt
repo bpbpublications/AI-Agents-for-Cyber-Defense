@@ -1,0 +1,4 @@
+def check_domain_reputation(domain):
+    if "secure" in domain:
+        return "Suspicious"
+    return "Trusted"

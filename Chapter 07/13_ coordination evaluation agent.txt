@@ -1,0 +1,21 @@
+class CoordinationAgent:
+    def evaluate_incident(self, phishing, abnormal_login, lateral_movement):
+        score = 0
+
+        if phishing:
+            score += 30
+
+        if abnormal_login:
+            score += 40
+
+        if lateral_movement:
+            score += 50
+
+        if score >= 80:
+            return "High confidence coordinated attack"
+
+        return "Further investigation required"
+
+agent = CoordinationAgent()
+
+print(agent.evaluate_incident(True, True, True))

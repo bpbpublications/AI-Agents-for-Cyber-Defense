@@ -1,0 +1,10 @@
+class AdversarialAgent:
+    def choose_attack(self, email_blocked):
+        if email_blocked:
+            return "Switching to OAuth token phishing attack"
+
+        return "Continuing email-based phishing"
+
+agent = AdversarialAgent()
+
+print(agent.choose_attack(True))

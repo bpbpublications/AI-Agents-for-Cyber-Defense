@@ -1,0 +1,4 @@
+def threat_intel_lookup(ip):
+    if ip.startswith("192"):
+        return "Low risk"
+    return "High risk"

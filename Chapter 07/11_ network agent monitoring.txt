@@ -1,0 +1,14 @@
+class NetworkMovementAgent:
+    def evaluate_connection(self, source, destination, attempts):
+        if attempts > 5:
+            return f"Potential lateral movement detected from {source} to {destination}"
+
+        return "Connection activity within normal limits"
+
+agent = NetworkMovementAgent()
+
+print(agent.evaluate_connection(
+    "John-PC",
+    "Finance-Server",
+    8
+))

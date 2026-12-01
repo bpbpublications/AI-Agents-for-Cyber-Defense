@@ -1,0 +1,13 @@
+class BehaviorAgent:
+    def __init__(self):
+        self.normal_hours = range(8, 18)
+
+    def evaluate_login(self, hour):
+        if hour not in self.normal_hours:
+            return "Anomalous login behavior detected"
+
+        return "Normal login behavior"
+
+agent = BehaviorAgent()
+
+print(agent.evaluate_login(22))
